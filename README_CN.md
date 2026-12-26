@@ -4,7 +4,7 @@
 >
 > *Zero-Intrusion KnowledgeOps & Runtime Governance Control Plane for Enterprise Dify & RAGFlow*
 
-[![CI](https://github.com/Sun-rise-dev/gateplane/actions/workflows/ci.yml/badge.svg)](https://github.com/Sun-rise-dev/gateplane/actions/workflows/ci.yml)
+[![CI](https://github.com/sunny-sec/gateplane/actions/workflows/ci.yml/badge.svg)](https://github.com/sunny-sec/gateplane/actions/workflows/ci.yml)
 ![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
 ![React 19 + TypeScript](https://img.shields.io/badge/Frontend-React_19_%2B_TS-0284C7?logo=react&logoColor=white)
 ![License: MIT](https://img.shields.io/badge/License-MIT-16A34A)
