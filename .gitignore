@@ -1,0 +1,20 @@
+# Python 虚拟环境与缓存
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+dist/
+build/
+
+# 本地运行态 SQLite 数据与环境变量（避免误提交业务或敏感配置）
+data/
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+.env
+
+# 前端依赖、TS增量缓存与临时日志
+web/node_modules/
+*.tsbuildinfo
+*.log

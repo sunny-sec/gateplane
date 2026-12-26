@@ -1,0 +1,16 @@
+# GatePlane 一键演示与私有化旁路部署编排
+services:
+  gateplane:
+    build: .
+    container_name: gateplane-control-plane
+    ports:
+      - "8900:8900"
+      - "8901:8901"
+    volumes:
+      - ./data:/app/data
+    environment:
+      - GATEPLANE_HOST=0.0.0.0
+      - GATEPLANE_PORT=8900
+      - GATEPLANE_SIM_HOST=127.0.0.1
+      - GATEPLANE_SIM_PORT=8901
+    restart: unless-stopped

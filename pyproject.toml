@@ -1,0 +1,45 @@
+# GatePlane 依赖与打包配置（零侵入企业级 AI 知识发版与旁路治理控制面）
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "gateplane"
+version = "0.1.0"
+description = "Zero-Intrusion KnowledgeOps & Runtime Governance Control Plane for Enterprise Dify & RAGFlow"
+readme = "README_CN.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn>=0.30",
+    "httpx>=0.27",
+    "pydantic>=2.7",
+    "pyyaml>=6.0",
+    "jinja2>=3.1",
+    "python-multipart>=0.0.9",
+    "pypdf>=5.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.23",
+]
+
+# 开源仓库与架构文档链接
+[project.urls]
+Homepage = "https://github.com/Sun-rise-dev/gateplane"
+Repository = "https://github.com/Sun-rise-dev/gateplane"
+Documentation = "https://github.com/Sun-rise-dev/gateplane/blob/main/docs/ARCHITECTURE.md"
+Issues = "https://github.com/Sun-rise-dev/gateplane/issues"
+
+[project.scripts]
+gateplane = "gateplane.__main__:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/gateplane"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_default_fixture_loop_scope = "function"

@@ -1,0 +1,47 @@
+# GatePlane 全栈自动化验证工作流（前端类型检查与构建 + 后端全量 pytest 回归）
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  # 单任务依次验证前端构建与后端测试，确保发布态静态资源与服务端接口契约一致
+  verify-fullstack:
+    runs-on: ubuntu-latest
+
+    steps:
+      # 1. 拉取仓库代码
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # 2. 准备 Node.js 环境并启用 web 目录 lockfile 缓存
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+          cache-dependency-path: web/package-lock.json
+
+      # 3. 严格按锁文件安装前端依赖并执行 TypeScript + Vite 构建（产物输出至 src/gateplane/static）
+      - name: Build frontend console
+        run: |
+          npm --prefix web ci
+          npm --prefix web run build
+
+      # 4. 准备 Python 3.12 环境
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # 5. 安装 GatePlane 及开发测试依赖
+      - name: Install Python package and dev dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+
+      # 6. 运行全套后端单元测试与端到端仿真集成测试
+      - name: Run pytest suite
+        run: pytest tests -v
